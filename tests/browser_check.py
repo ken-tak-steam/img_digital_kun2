@@ -7,7 +7,9 @@ from playwright.sync_api import sync_playwright
 base = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8123"
 
 with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
-    browser = pw.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
+    chromium = Path("/usr/bin/chromium")
+    browser = pw.chromium.launch(executable_path=str(chromium) if chromium.exists() else None,
+                                 args=["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"])
     context = browser.new_context(accept_downloads=True, viewport={"width": 1360, "height": 1000})
     page = context.new_page()
     errors = []
@@ -21,11 +23,14 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
     assert page.locator("#pixelCount").inner_text() == "1,024"
     assert page.locator("#bitStat").is_hidden()
     assert page.locator("#dataStat").is_hidden()
-    assert page.locator("#color").input_value() == "#000000"
-    assert page.locator("#sample").count() == 0
-    assert page.evaluate("Array.from(ctx.getImageData(20,20,1,1).data)") == [255, 255, 255, 255]
-    assert "px" not in page.locator(".comparison article").first.inner_text()
+    assert page.locator("#capture").get_attribute("capture") == "environment"
+    assert page.locator("#points, #color").count() == 0
+    assert page.locator("#sample").is_visible()
+    assert page.evaluate("!$('sampleOverlay').getContext('2d').getImageData(0,0,512,512).data.some(Boolean)")
     page.locator('[data-step="quantization"]').click()
+    assert page.locator("#bitCount").inner_text() == "9 bit"
+    assert page.locator("#sampleView").is_visible()
+    set_value("#bits", 8)
     assert page.locator("#bitCount").inner_text() == "24 bit"
     assert page.locator("#dataSize").inner_text() == "3,072 B"
     page.select_option("#mode", "gray")
@@ -35,7 +40,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
     assert page.locator("#bitCount").inner_text() == "1 bit"
     assert page.locator("#bits").is_disabled()
     assert page.locator("#dataSize").inner_text() == "128 B"
-    assert page.evaluate("new Set(frame.codes).size") == 1
+    assert page.evaluate("new Set(frame.codes).size") == 2
     assert page.locator("#bits").input_value() == "1"
     page.evaluate("ctx.fillStyle='rgb(127,127,127)';ctx.fillRect(0,0,512,512);render()")
     assert page.evaluate("frame.codes[0]") == 0
@@ -110,21 +115,32 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
     assert page.evaluate("frame.n") == fixed["n"]
     assert page.locator("#dataSize").inner_text() == fixed["bytes"]
 
-    # Actual pointer drawing, undo and clear restore source pixel data.
+    # Use a generated image and Chromium's synthetic video stream only.
     page.locator("#tab-drawing").click()
-    page.locator("#clear").click()
-    source_before = page.evaluate("source.toDataURL()")
-    box = page.locator("#original").bounding_box()
-    page.mouse.move(box["x"] + 50, box["y"] + 50)
+    page.locator("#camera").click()
+    page.locator("#shutter").click(timeout=10000)
+    assert page.evaluate("video.srcObject === null && photoName === '撮影した写真'")
+    page.evaluate("""async () => {
+        const c=document.createElement('canvas'); c.width=1024; c.height=512;
+        const g=c.getContext('2d'); g.fillStyle='white'; g.fillRect(0,0,1024,512);
+        g.fillStyle='black'; g.fillRect(0,0,512,512);
+        const blob=await new Promise(resolve=>c.toBlob(resolve));
+        const files=new DataTransfer();
+        files.items.add(new File([blob],'test.png',{type:'image/png'}));
+        $('file').files=files.files; $('file').dispatchEvent(new Event('change'));
+    }""")
+    page.wait_for_function("photoName === '写真'")
+    assert page.evaluate("crop().x === 256 && crop().s === 512")
+    assert page.evaluate("Array.from(frame.codes.slice(0,4))") == [0, 0, 1, 1]
+    set_value("#zoom", 2)
+    assert page.evaluate("crop().s === 256")
+    box = page.locator("#cropArea").bounding_box()
+    page.mouse.move(box["x"] + box["width"] / 2, box["y"] + 20)
     page.mouse.down()
-    page.mouse.move(box["x"] + 130, box["y"] + 130, steps=8)
+    page.mouse.move(box["x"] + 1, box["y"] + 20, steps=8)
     page.mouse.up()
-    assert page.evaluate("source.toDataURL()") != source_before
-    page.locator("#undo").click()
-    assert page.evaluate("source.toDataURL()") == source_before
-    page.locator("#clear").click()
-    assert page.evaluate("Array.from(ctx.getImageData(1,1,1,1).data)") == [255, 255, 255, 255]
-
+    page.wait_for_function("!pending")
+    assert page.evaluate("Array.from(frame.codes.slice(0,4))") == [1, 1, 1, 1]
     page.locator("#tab-guide").click()
     with page.expect_download() as save:
         page.locator("#savePng").click()
@@ -144,7 +160,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
     offline = context.new_page()
     # Load the downloaded bytes directly; managed browsers can prohibit file:// URLs.
     offline.set_content(html_path.read_text(), wait_until="load")
-    assert offline.title() == "画像のデジタル化君２"
+    assert offline.title() == "画像のデジタル化君2.1｜カメラ版"
     assert offline.locator("#pixelCount").inner_text() == "1,024"
     offline.locator('[data-step="encoding"]').click()
     assert offline.locator("#encodingPanel").is_visible()
@@ -164,7 +180,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
     page.on("dialog", lambda dialog: dialog.accept())
     with page.expect_download() as save:
         page.locator("#download").click()
-    assert save.value.suggested_filename == "img_digital_kun2.html"
+    assert save.value.suggested_filename == "img_digital_kun2_1.html"
     # Narrow phone and tablet layouts must remain within the viewport.
     page.goto(base)
     for width in [375, 640, 768, 1024]:
@@ -193,10 +209,12 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
     touch = browser.new_context(viewport={"width": 1024, "height": 768}, has_touch=True)
     tablet = touch.new_page()
     tablet.goto(base)
-    old = tablet.evaluate("source.toDataURL()")
-    rect = tablet.locator("#original").bounding_box()
-    tablet.touchscreen.tap(rect["x"] + 20, rect["y"] + 20)
-    assert tablet.evaluate("source.toDataURL()") != old
+    tablet.locator('[data-step="quantization"]').tap()
+    assert tablet.locator("#sampleView").is_visible()
+    tablet.locator("#toggleLeft").tap()
+    assert tablet.locator("#original").is_visible()
+    tablet.locator("#sample").tap()
+    assert tablet.evaluate("step === 'sampling'")
     assert not errors, errors
-    print("PASS: sampling, quantization, binary encoding, resolution, drawing/undo, downloads, offline HTML, whole-image binary digits and clipboard, pixel popups, simple resolution, iPad landscape tabs and touch")
+    print("PASS: sampling, quantization, binary encoding, resolution, photo input, simulated camera and crop, downloads, offline HTML, whole-image binary digits and clipboard, pixel popups, simple resolution, iPad landscape tabs and touch")
     browser.close()
