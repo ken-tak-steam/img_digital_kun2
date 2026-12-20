@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="写真で標本化・量子化・符号化を体験しよう。">
+<meta name="description" content="描いた絵や写真で標本化・量子化・符号化を体験しよう。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>画像のデジタル化君2.1｜カメラ版</title>
+<title>画像のデジタル化君2.1｜描画・カメラ</title>
 <style>
 :root{color-scheme:light;--ink:#153b33;--green:#16715b;--line:#c4d6cc;--soft:#edf3f0;--muted:#4f685e}*{box-sizing:border-box}body{margin:0;background:var(--soft);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"BIZ UDPGothic",sans-serif}main{max-width:1360px;margin:auto;padding:20px 24px}h1{font-size:27px;letter-spacing:.02em;margin:0}h2{font-size:17px;margin:0 0 10px}h3{font-size:15px;margin:0 0 8px}p{margin:6px 0 12px}button,input,select{font:inherit;color:inherit}button,select,input[type=number]{border:1px solid #a8c0b3;border-radius:7px;background:#fff;padding:7px 10px}button,select{cursor:pointer}button:hover{background:#e6f1eb}button:disabled{opacity:.45;cursor:default}button.primary{background:var(--green);color:#fff;border-color:var(--green)}input[type=range]{accent-color:var(--green);width:100%;min-height:26px;margin:0}input[type=checkbox]{accent-color:var(--green)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #d49427;outline-offset:3px}button,a{touch-action:manipulation}a{color:#126a55;text-underline-offset:3px}header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.intro{color:var(--muted);margin:3px 0 16px}.badge{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--green)}.small-button{font-size:12px;padding:6px 10px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.step{text-align:left;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;gap:10px;align-items:center}.step[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}.step b{display:block;font-size:16px}.step small{display:block;font-size:12px}.step-number{display:grid;place-items:center;flex:none;width:30px;height:30px;border:1px solid currentColor;border-radius:50%;font-weight:700}.workspace{display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.field{display:block;margin:10px 0}.field>span,.field>label{display:block;font-size:13px;font-weight:650;margin-bottom:4px}.field select{width:100%}.comparison{display:grid;grid-template-columns:1fr 1fr;gap:12px}.canvas-heading{display:flex;justify-content:space-between;gap:6px;align-items:center}.canvas-heading span{font-size:11px;color:var(--muted)}.canvas-wrap{position:relative;width:min(100%,350px);margin:auto;aspect-ratio:1;background:white;border:1px solid #8aa99c;overflow:hidden}.canvas-wrap canvas{display:block;width:100%;height:100%;position:absolute;inset:0}#original{touch-action:none;cursor:crosshair}#result{image-rendering:pixelated;cursor:crosshair}#overlay{pointer-events:none}.caption{font-size:12px;color:var(--muted);margin:8px 0 0;min-height:39px}.stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:12px}.stats strong{display:block;font-size:21px;line-height:1.35}.lesson{margin-top:12px;border-left:4px solid var(--green);background:#eaf3ee;padding:10px 14px;border-radius:0 8px 8px 0}.lesson strong{font-size:15px}.lesson p{font-size:13px;margin:3px 0}.settings{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.settings .field{margin:0}.value{float:right;font-variant-numeric:tabular-nums;font-weight:700}.hint{font-size:12px;color:var(--muted);margin:6px 0 0}.quantization{display:flex;align-items:center;gap:8px;margin-bottom:8px}.quantization select{max-width:100%;min-width:0;flex:1}.quantization output{white-space:nowrap;font-size:13px}.quantization label{font-size:12px}.range-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.palette{height:13px;margin-top:8px;border-radius:4px;background:#eee}.inspector{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}.pixel-chip{width:52px;height:52px;border:1px solid #8aa99c;border-radius:7px}.inspector p{font-size:12px;margin:0 0 6px}.code-table{width:100%;border-collapse:collapse;font-size:12px;text-align:left}.code-table th,.code-table td{padding:5px 8px;border-bottom:1px solid #dbe6e0}.code-table code{font:13px ui-monospace,monospace;letter-spacing:.06em;word-break:break-all}.bit-stream{font:12px/1.8 ui-monospace,monospace;background:#edf3f0;border-radius:6px;padding:8px;overflow-wrap:anywhere;max-height:72px;overflow:auto;margin-top:8px}.resolution{margin-top:14px}.resolution-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 220px;gap:20px;align-items:start}.resolution select{width:100%}.resolution input[type=number]{width:85px}.paper-area{height:144px;display:flex;background:repeating-linear-gradient(0deg,transparent 0 19px,#d7e1db 19px 20px),repeating-linear-gradient(90deg,#f5f8f6 0 19px,#d7e1db 19px 20px);border:1px solid var(--line);border-radius:8px;overflow:auto}.paper{margin:auto;background:white;border:1px solid #628374;box-shadow:2px 3px 6px #153b331c;display:grid;place-items:center;flex:none}.paper canvas{width:100%;height:100%;image-rendering:pixelated}.print-stats{font-size:12px;text-align:center;margin-top:6px}.formula{font-size:13px;background:#f5f8f6;border-radius:7px;padding:9px 12px;margin-top:12px}.bottom{margin-top:14px;font-size:12px}.bottom summary{cursor:pointer;font-weight:650}.bottom p{margin:8px 0}.downloads{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.downloads button{font-size:12px}.privacy{font-size:11px;color:var(--muted);margin:12px 0 6px}footer{display:flex;flex-wrap:wrap;gap:14px;font-size:12px}dialog{width:min(90%,680px);max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:24px}dialog::backdrop{background:#153b3377}dialog pre{white-space:pre-wrap;font:13px/1.8 system-ui,sans-serif}.status{font-size:12px;min-height:20px;color:var(--green)}[hidden]{display:none!important}@media(max-width:900px){main{padding:16px}.workspace{grid-template-columns:175px minmax(0,1fr)}.panel{padding:11px}.resolution-grid{grid-template-columns:1fr 1fr}.paper-preview{grid-column:1/-1;display:grid;grid-template-columns:160px 1fr;align-items:center;gap:14px}.paper-area{height:130px}.step{padding:8px}.step small{font-size:11px}.stats{gap:12px}.stats strong{font-size:18px}}@media(max-width:640px){h1{font-size:23px}main{padding:12px}.workspace{grid-template-columns:1fr;gap:10px}.steps{gap:5px}.step{display:block;padding:7px;text-align:center}.step-number{display:none}.step b{font-size:14px}.step small{font-size:10px}.comparison{gap:8px}.canvas-heading{display:block}.canvas-heading h2{font-size:14px;margin-bottom:4px}.canvas-heading span{display:none}.caption{font-size:11px;min-height:54px}.stats{gap:8px}.stats strong{font-size:16px}.settings{grid-template-columns:1fr;gap:12px}.resolution-grid{grid-template-columns:1fr;gap:12px}.paper-preview{grid-column:auto;grid-template-columns:130px 1fr}.inspector{gap:8px}.pixel-chip{width:35px;height:35px}.code-table th,.code-table td{padding:4px}.quantization{flex-wrap:wrap}}
 
@@ -102,14 +102,65 @@ h2{margin:0}.canvas-heading{margin-bottom:8px;min-height:32px}.canvas-heading h2
  #pixelDialog{padding:10px}#pixelDialog .inspector{grid-template-columns:1fr;gap:3px}
 }
 
+
+.app-header header{display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+#licenseButton{justify-self:end}
+.input-switch{display:flex;gap:3px;padding:3px;border-radius:11px;background:#dbe8e2}
+.input-switch button{border:1px solid transparent;font-size:14px;font-weight:700;min-width:110px;min-height:37px;padding:5px 12px;display:flex;align-items:center;justify-content:center;gap:7px;background:transparent;line-height:1.2;color:#31594e}
+.input-switch button:hover{background:#f5faf8}
+.input-switch button[aria-pressed=true]{background:#136751;color:white;border-color:#136751;box-shadow:0 1px 3px #143b342c}
+.input-switch svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#sourcePanel #sketch{pointer-events:auto;touch-action:none;cursor:crosshair}
+#sourcePanel #cropArea.sketching{cursor:crosshair}
+#penTools h2{margin-bottom:10px}
+#penTools .row{gap:10px}
+#color{width:46px;height:38px;border:1px solid #adc4bb;background:white;border-radius:7px;padding:2px;cursor:pointer}
+#hex{font:600 14px ui-monospace,monospace}
+.swatches{display:flex;justify-content:space-between;gap:4px;margin:9px 0}
+.swatch{width:28px;height:28px;border-radius:50%;padding:0;border:1px solid #869e94;background:var(--swatch)}
+.swatch:hover,.swatch[aria-pressed=true]{background:var(--swatch);outline:2px solid var(--green);outline-offset:1px}
+#penTools details{margin-top:6px;font-size:13px}
+#penTools summary{cursor:pointer}
+.rgb-row{display:grid;grid-template-columns:20px 1fr;align-items:center;font-weight:600;margin:5px 0}
+.rgb-row input{width:100%;padding:4px;color:var(--ink)}
+.rgb-row:nth-of-type(1){color:#b12b29}.rgb-row:nth-of-type(2){color:#12654c}.rgb-row:nth-of-type(3){color:#185596}
+#penTools .actions{display:flex;gap:6px;margin-top:10px}
+#penTools .actions button{flex:1;font-size:12px;white-space:nowrap;padding:6px 4px;min-height:37px}
+#penTools .hint{margin-top:10px}
+@media(max-width:900px){
+ .app-header header{grid-template-columns:auto 1fr auto}
+ .input-switch{justify-self:center}.input-switch button{min-width:92px}
+ #penTools h2,#penTools .hint{display:none}
+ #penTools{display:grid;grid-template-columns:1fr 160px;gap:8px;align-items:start}
+ .drawing-tools{display:grid;grid-template-columns:125px minmax(156px,1fr) 1fr;align-items:center;gap:4px 14px}
+ .drawing-tools .field,.swatches,#penTools details,#penTools .actions{margin:0}
+ #penTools details{grid-column:1/-1}
+ .rgb-row{display:inline-grid;width:30%;margin-right:2%}
+}
+@media(max-width:680px){
+ .app-header header{grid-template-columns:1fr auto;gap:6px}
+ .input-switch{grid-row:2;grid-column:1/-1;width:100%}.input-switch button{flex:1}
+ #penTools{display:block}
+ .drawing-tools{grid-template-columns:minmax(102px,1fr) minmax(150px,1.2fr);gap:4px 8px}
+ #penTools .row{gap:4px}#color{width:34px;height:33px}#hex{font-size:12px}
+ .swatch{height:24px;width:24px}
+ #penTools details{grid-column:2;grid-row:2;font-size:12px}
+ #penTools details[open]{grid-column:1/-1;grid-row:3}
+ .drawing-tools .field{grid-column:1;grid-row:2}
+ .drawing-tools .field span{font-size:11px;margin:0}
+ #penTools .actions{margin-top:4px}
+}
 </style>
 </head>
 <body>
 <main data-stage="sampling">
-<div class="app-header"><header><div><h1>画像のデジタル化君2.1<small>カメラ版</small></h1></div><button id="licenseButton" class="small-button" aria-haspopup="dialog" aria-controls="licenseDialog">利用上の注意</button></header>
+<div class="app-header"><header><div><h1>画像のデジタル化君2.1</h1></div><div class="input-switch" role="group" aria-label="入力方法を切り替える">
+<button id="drawMode" aria-pressed="true" aria-controls="penTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4M4 16l4 4"/></svg>描画版</button>
+<button id="photoMode" aria-pressed="false" aria-controls="photoTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4q1 0 1 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></svg>カメラ版</button>
+</div><button id="licenseButton" class="small-button" aria-haspopup="dialog" aria-controls="licenseDialog">利用上の注意</button></header>
 
 <nav class="view-tabs" role="tablist" aria-label="学習画面">
-<button id="tab-drawing" role="tab" data-view="drawing" aria-controls="drawingView" aria-selected="true">写真・デジタル化</button>
+<button id="tab-drawing" role="tab" data-view="drawing" aria-controls="drawingView" aria-selected="true">描画・デジタル化</button>
 <button id="tab-resolution" role="tab" data-view="resolution" aria-controls="resolutionView" aria-selected="false" tabindex="-1">解像度・印刷</button>
 <button id="tab-guide" role="tab" data-view="guide" aria-controls="guideView" aria-selected="false" tabindex="-1">使い方・保存</button>
 </nav></div>
@@ -119,7 +170,16 @@ h2{margin:0}.canvas-heading{margin-bottom:8px;min-height:32px}.canvas-heading h2
 <button class="step" data-step="encoding" aria-pressed="false"><span class="step-number">3</span><span><b>符号化</b><small>数値を０と１で表そう</small></span></button>
 </nav>
 <section id="drawingView" role="tabpanel" aria-labelledby="tab-drawing"><div class="workspace">
-<aside class="panel photo-tools" aria-label="写真の取り込み">
+<aside class="panel" id="penTools" aria-label="描画の設定">
+<h2>ペンの設定</h2>
+<div class="drawing-tools"><div class="row"><input id="color" type="color" value="#000000" aria-label="ペンの色"><output id="hex" class="color-code">#000000</output></div>
+<div class="swatches" aria-label="よく使う色"><button class="swatch" style="--swatch:#000000" data-color="#000000" aria-label="黒"></button><button class="swatch" style="--swatch:#e45858" data-color="#e45858" aria-label="赤"></button><button class="swatch" style="--swatch:#3b82c4" data-color="#3b82c4" aria-label="青"></button><button class="swatch" style="--swatch:#edb743" data-color="#edb743" aria-label="黄"></button><button class="swatch" style="--swatch:#ffffff" data-color="#ffffff" aria-label="白"></button></div>
+<label class="field"><span>ペンの太さ <output id="penValue" class="value">10 px</output></span><input id="penWidth" type="range" min="2" max="40" value="10"></label>
+<details><summary>RGBで色を指定</summary><label class="rgb-row">R<input id="red" type="number" min="0" max="255" value="0"></label><label class="rgb-row">G<input id="green" type="number" min="0" max="255" value="0"></label><label class="rgb-row">B<input id="blue" type="number" min="0" max="255" value="0"></label></details></div>
+<div class="actions"><button id="undo" disabled>元に戻す</button><button id="clear">全消去</button></div>
+<p class="hint">左の白い枠に描こう。<br>指・タッチペンにも対応。</p>
+</aside>
+<aside class="panel photo-tools" id="photoTools" hidden aria-label="写真の取り込み">
 <h2>写真を用意</h2>
 <button id="camera" class="primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 6.5h4l2-3h6l2 3h4q1 0 1 2v10q0 2-2 2H4q-2 0-2-2v-10q0-2 1-2Z"/><circle cx="12" cy="13" r="4"/></svg>カメラで撮る</button>
 <button id="pick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="3" width="19" height="18" rx="3"/><circle cx="8" cy="8.5" r="2"/><path d="m3 18 5-5 3 3 5-6 6 7"/></svg>写真を選ぶ</button>
@@ -135,7 +195,7 @@ h2{margin:0}.canvas-heading{margin-bottom:8px;min-height:32px}.canvas-heading h2
 <div>
 <section class="comparison" aria-label="元の画像と加工後の比較">
 <article class="panel" id="sourcePanel"><div class="canvas-heading"><h2 id="leftTitle">元の写真</h2><button id="toggleLeft" hidden>写真を見る</button></div>
-<div class="canvas-wrap" id="cropArea"><canvas id="original" width="512" height="512" aria-label="元の写真。ドラッグまたは矢印キーで位置を調整" tabindex="0"></canvas><canvas id="sampleView" width="32" height="32" hidden aria-label="量子化前の標本化した画像"></canvas><canvas id="sampleOverlay" width="512" height="512" aria-hidden="true"></canvas></div>
+<div class="canvas-wrap" id="cropArea"><canvas id="sketch" width="512" height="512" aria-label="絵を描くキャンバス"></canvas><canvas hidden id="original" width="512" height="512" aria-label="元の写真。ドラッグまたは矢印キーで位置を調整" tabindex="0"></canvas><canvas id="sampleView" width="32" height="32" hidden aria-label="量子化前の標本化した画像"></canvas><canvas id="sampleOverlay" width="512" height="512" aria-hidden="true"></canvas></div>
 <p class="caption" id="sourceCaption"></p><p id="photoInfo"></p></article>
 <article id="processedArticle" class="panel"><div class="canvas-heading"><h2 id="resultTitle">標本化した画像</h2><span id="resultTag">画素の区切りを見る</span></div><div id="resultPreview"><div class="canvas-wrap"><canvas id="result" width="32" height="32" tabindex="0" role="img" aria-label="加工後の画像。クリックで画素を選択。矢印キーで移動できます。"></canvas><canvas id="overlay" width="512" height="512" aria-hidden="true"></canvas></div><p id="resultCaption" class="caption"></p></div>
 <div id="encodingPanel" hidden><div class="encoding-summary"><div><strong id="totalDigits"></strong><small id="digitsFormula"></small></div><button id="copyCodes" class="small-button">２進数をコピー</button></div><label class="code-label" for="fullCodes">画像全体の２進数 <span>左上から右へ、１行ずつ</span></label><textarea id="fullCodes" readonly wrap="off" spellcheck="false" aria-label="画像全体の２進数。上下左右にスクロールできます。"></textarea><p id="copyStatus" class="hint" role="status">上下・左右にスクロールできます。改行は画像の行の区切りです。</p></div><div class="stats"><div><strong id="pixelCount"></strong>画素</div><div id="bitStat" hidden><strong id="bitCount"></strong>１画素あたり</div><div id="dataStat" hidden><strong id="dataSize"></strong>画素データ量</div></div></article>
@@ -143,7 +203,7 @@ h2{margin:0}.canvas-heading{margin-bottom:8px;min-height:32px}.canvas-heading h2
 <div class="lesson" aria-live="polite"><strong id="lessonTitle"></strong><p id="lessonText"></p></div>
 <section class="panel settings" aria-label="標本化と量子化の設定">
 <div id="samplingControls" class="field process-control sampling-control"><label for="pixels">① 標本化：マスの細かさ <span class="active-label">操作中</span> <output id="dimensions" class="value"></output></label><input id="pixels" type="range" min="2" max="8" step="1" value="5"><div class="range-labels"><span>粗い（4 × 4）</span><span>細かい（256 × 256）</span></div><div class="row"><label class="hint"><input id="grid" type="checkbox" checked> 画素の区切り</label></div><p id="samplingHint" class="hint">各マスの中心の色を１つ取り出しています。</p></div>
-<div id="quantizationControls" class="field process-control quantization-control"><label for="bits">② 量子化：色の段階数 <span class="active-label">操作中</span></label><div class="quantization"><select id="mode" aria-label="色の表し方"><option value="rgb">カラー（RGB）</option><option value="gray">グレースケール</option><option value="mono">モノクロ（白黒２値）</option></select><output id="levels"></output></div><input id="bits" type="range" min="1" max="8" step="1" value="3"><div class="range-labels"><span>少ない（1 bit）</span><span>多い（8 bit）</span></div><div id="palette" class="palette" aria-hidden="true"></div><p id="quantizationHint" class="hint"></p></div>
+<div id="quantizationControls" class="field process-control quantization-control"><label for="bits">② 量子化：色の段階数 <span class="active-label">操作中</span></label><div class="quantization"><select id="mode" aria-label="色の表し方"><option value="rgb">カラー（RGB）</option><option value="gray">グレースケール</option><option value="mono">モノクロ（白黒２値）</option></select><output id="levels"></output></div><input id="bits" type="range" min="1" max="8" step="1" value="8"><div class="range-labels"><span>少ない（1 bit）</span><span>多い（8 bit）</span></div><div id="palette" class="palette" aria-hidden="true"></div><p id="quantizationHint" class="hint"></p></div>
 </section>
 
 </div>
@@ -154,27 +214,29 @@ h2{margin:0}.canvas-heading{margin-bottom:8px;min-height:32px}.canvas-heading h2
 <div class="resolution-facts"><div><small>画素数は変わらない</small><strong id="fixedPixels"></strong></div><div><small>１インチに並ぶ画素の数（解像度）</small><strong id="ppiValue"></strong></div></div>
 <p id="resolutionLesson" class="resolution-message"></p><p class="hint">1インチは2.54 cm。「ppi」は、1インチに画素がいくつ並ぶかを表す単位です。</p></div>
 <div><div class="paper-area"><div id="paper" class="paper"><canvas id="printPreview" width="32" height="32" aria-label="同じ画素数の画像を大きさだけ変えて印刷するイメージ"></canvas></div></div><p id="printStats" class="print-stats"></p></div></div>
-<p class="hint">画面上の長さは実寸ではなく、同じ縮尺での比較です。マス目は画素の区切りです（32 × 32画素まで表示）。画素数を変えたいときは「写真・デジタル化」の青い標本化スライダーへ。</p>
+<p class="hint">画面上の長さは実寸ではなく、同じ縮尺での比較です。マス目は画素の区切りです（32 × 32画素まで表示）。画素数を変えたいときは最初のタブの青い標本化スライダーへ。</p>
 </section>
 <section id="guideView" role="tabpanel" aria-labelledby="tab-guide" hidden><article class="panel">
-<h2>同じ写真で、２つの違いを調べよう</h2>
-<p>筆箱や花など、細かい模様や影のある物を撮ろう。写真がなくても、気球の見本で試せます。</p>
+<h2>絵や写真で、標本化と量子化の違いを調べよう</h2>
+<p><b>描画版</b>　ペンの色と太さを選んで、左の白い枠に絵を描こう。細い線や丸は、画素数を減らすとどう見えるかな？</p>
+<p><b>カメラ版</b>　筆箱や花など、模様や影のある物を撮ろう。気球の見本や端末の写真も使えます。</p>
+<p>上部の「描画版」「カメラ版」で切り替えます。ページを開いている間は、それぞれの絵や写真、設定が残ります。再読み込みやページを閉じる前に必要な画像を保存してください。</p>
 <p><b>① 標本化</b>　画素数を 8 × 8 から 64 × 64 に増やして、文字や輪郭を比べよう。各マスの中心から、色を１つずつ取り出しています。</p>
 <p><b>② 量子化</b>　画素数を変えずに、グレースケールで 8 bit から 2 bit に下げよう。影の見え方はどう変わる？ 左には丸める前の画像、右には丸めた後の画像が表示されます。</p>
 <p><b>③ 符号化</b>　右の画像をタップして、１画素分の数値と２進数を見よう。画像全体の桁数を決めるのは何だろう？</p>
 <p class="guideLine">「カメラで撮る」で撮影できないときは、端末のカメラで撮影し、「写真を選ぶ」から読み込んでください。「見本に戻す」でこのページの写真を消して見本に戻せます。端末に保存された写真は残ります。</p>
 </article>
-<details class="panel bottom" open><summary>授業で使う前に：このアプリのモデル・データ量・dpiについて</summary><p>カメラで撮影した写真は、すでにデジタル画像です。ここでは写真の一部を512 × 512画素の正方形にして、改めて等間隔に色を取り出す「再標本化」と、色や明るさの段階を減らす「再量子化」で、デジタル化の仕組みを学びます。</p><p>標本化では、等間隔に区切った各マスの中心に最も近い元画像の画素を採用します。量子化では、RGBの各成分または明るさを指定の段階数に丸めます。符号化では量子化後の整数を固定長の２進数で表します。符号化だけでは画像の見た目は変わりません。</p><p>圧縮前の画素データ量 ＝ 横の画素数 × 縦の画素数 × １画素あたりのビット数 ÷ 8。表示するBは理論値で、小数になる場合があります。実際の格納には端数を切り上げたバイト数が必要です。ファイルのヘッダー・圧縮・透過情報やCanvas内部のメモリ量は含みません。</p><p>各成分を最大の8 bitにすると、カラーがRGB各8 bitで24 bit／画素、グレースケール（256階調）が8 bit／画素、モノクロ（白黒２値）が1 bit／画素です。カラーとグレースケールは段階数を減らすと必要なビット数も減ります。</p><p>グレースケールの明るさは0.299R + 0.587G + 0.114Bを四捨五入して求めます。カラーはRGB各成分の段階数の３乗が表現可能な色数です。１成分2 bitなら4段階、1画素6 bitで64色です。</p><p>画像の解像度は、1インチ（2.54 cm）に何画素並ぶかを表すppiで示します。印刷サイズのページでは画素数を固定し、同じ画像を大きくしたときの解像度の変化を比べます。プリンターの点の密度を表すdpiとは区別します。保存するPNGには印刷解像度を設定しません。</p><p>元画像より多くの細部を復元する機能ではありません。保存するPNGとビット列は、量子化後のデータを書き出します。ビット列テキストは学習用の文字表現で、表示する理論データ量とファイルサイズは異なります。</p></details>
-<div class="downloads"><button id="savePng">量子化後の画像をPNG保存</button><button id="saveCodes">量子化後のビット列を保存</button><button id="downloadApp">アプリをHTMLで保存</button></div><div id="status" class="status" role="status"></div>
+<details class="panel bottom" open><summary>授業で使う前に：このアプリのモデル・データ量・dpiについて</summary><p>描画版の左の絵はデジタル化前の原画を表す教材です。画面で描く絵もカメラで撮影した写真も、すでにデジタル画像です。ここでは絵や写真の一部を512 × 512画素の正方形にして、改めて等間隔に色を取り出す「再標本化」と、色や明るさの段階を減らす「再量子化」で、デジタル化の仕組みを学びます。</p><p>標本化では、等間隔に区切った各マスの中心に最も近い元画像の画素を採用します。量子化では、RGBの各成分または明るさを指定の段階数に丸めます。符号化では量子化後の整数を固定長の２進数で表します。符号化だけでは画像の見た目は変わりません。</p><p>圧縮前の画素データ量 ＝ 横の画素数 × 縦の画素数 × １画素あたりのビット数 ÷ 8。表示するBは理論値で、小数になる場合があります。実際の格納には端数を切り上げたバイト数が必要です。ファイルのヘッダー・圧縮・透過情報やCanvas内部のメモリ量は含みません。</p><p>各成分を最大の8 bitにすると、カラーがRGB各8 bitで24 bit／画素、グレースケール（256階調）が8 bit／画素、モノクロ（白黒２値）が1 bit／画素です。カラーとグレースケールは段階数を減らすと必要なビット数も減ります。</p><p>グレースケールの明るさは0.299R + 0.587G + 0.114Bを四捨五入して求めます。カラーはRGB各成分の段階数の３乗が表現可能な色数です。１成分2 bitなら4段階、1画素6 bitで64色です。</p><p>画像の解像度は、1インチ（2.54 cm）に何画素並ぶかを表すppiで示します。印刷サイズのページでは画素数を固定し、同じ画像を大きくしたときの解像度の変化を比べます。プリンターの点の密度を表すdpiとは区別します。保存するPNGには印刷解像度を設定しません。</p><p>元画像より多くの細部を復元する機能ではありません。保存するPNGとビット列は、量子化後のデータを書き出します。ビット列テキストは学習用の文字表現で、表示する理論データ量とファイルサイズは異なります。</p></details>
+<p>PNG・ビット列の保存対象は「<strong id="saveTarget">描画版で描いた絵</strong>」です。アプリのHTMLには絵や写真は含まれません。</p><div class="downloads"><button id="savePng">量子化後の画像をPNG保存</button><button id="saveCodes">量子化後のビット列を保存</button><button id="downloadApp">アプリをHTMLで保存</button></div><div id="status" class="status" role="status"></div>
 <p class="privacy">画像の外部送信なし・アクセス解析なし。保存したHTMLはオフラインでも使えます。</p>
-</section><footer><span>© 2026 Takakura Kentaro</span><span>画像のデジタル化君2.1 カメラ版</span><a href="https://github.com/ken-tak-steam/img_digital_kun2" target="_blank" rel="noopener noreferrer">原作・出典 ↗</a></footer>
+</section><footer><span>© 2026 Takakura Kentaro</span><span>画像のデジタル化君2.1</span><a href="https://ken-tak-steam.github.io/img_digital_kun2/v2/" target="_blank" rel="noopener noreferrer">旧版（画像のデジタル化君２）↗</a><a href="https://github.com/ken-tak-steam/img_digital_kun2" target="_blank" rel="noopener noreferrer">原作・出典 ↗</a></footer>
 <dialog id="camDialog" aria-labelledby="camTitle">
 <header><h2 id="camTitle">カメラで撮る</h2><button id="camClose">閉じる</button></header>
 <video id="video" autoplay muted playsinline aria-label="撮影する範囲"></video>
 <p id="camStatus" role="status">カメラの使用を許可してください。</p>
 <div class="row"><button id="camFile">写真を選ぶ</button><button id="shutter" class="primary" disabled>撮影する</button></div></dialog>
 <dialog id="pixelDialog" aria-labelledby="selectedPosition"><button id="closePixel" class="small-button popup-close">閉じる</button><div id="inspector" class="inspector"><div id="chip" class="pixel-chip"></div><div><h3 id="selectedPosition"></h3><p class="hint">この１画素の、量子化後の色を０と１で表すと…</p><table class="code-table"><thead><tr><th>成分</th><th>元の値</th><th>整数</th><th>２進数</th></tr></thead><tbody id="codeRows"></tbody></table><p id="codeExplanation" class="hint"></p><p class="hint">矢印キーで隣の画素も確認できます。</p></div></div></dialog>
-<dialog id="licenseDialog" aria-labelledby="licenseTitle"><button id="closeLicense" style="float:right">閉じる</button><h2 id="licenseTitle">ライセンス・免責事項</h2><section id="education-guidelines" aria-label="教育利用・データの取扱い" style="text-align:left;white-space:normal;line-height:1.8;overflow-wrap:anywhere;font-size:13px;color:inherit"><h3>教育利用・データの取扱い</h3><p><strong>対象・教育目的</strong><br>対象の目安：中学校技術分野の学習者・指導する教員。目的・利用場面：標本化・量子化・符号化と印刷時の解像度を体験する。対象は利用を一律に制限するものではありません。</p><p><strong>データの取扱い区分</strong><br>B：利用者の端末内でのみ情報を扱うアプリ。撮影または選択した写真・ビット列を端末内で処理し、利用者がPNGやテキストとして保存できます。画像の自動外部送信・処理用データの永続保存はありません。</p><p><strong>通信・ログ</strong><br>このアプリの実行コードにはアクセス解析・広告・生成AI API連携を設けていません。Web版の取得時は配信元へ通常のアクセス情報が伝わります。配信元によるアクセスログの取得有無・保存先・保存期間・利用目的・削除方法は、このアプリのコードだけでは確認できません。公開・授業利用前に配布元の管理者が確認してください。外部リンクを開く場合はリンク先に通信します。OS・ブラウザの機能やクラウド同期による通信は、学校等の設定も確認してください。</p><p><strong>保存期間・削除方法</strong><br>処理中の情報はアプリを開いたページを閉じて破棄してください。保存したファイルは利用者が保存先から削除してください。共有端末や同期先のコピー、ごみ箱も確認してください。</p><p><strong>このアプリの注意</strong><br>撮影した写真を再標本化・再量子化する学習用モデルです。カメラの映像を配信しません。理論データ量と保存ファイルサイズ、ppiとdpiを区別してください。コピーしたビット列の貼り付け先にも注意してください。</p><p><strong>教育利用の共通注意</strong><br>本アプリは、教育目的で作成・公開されています。アプリの表示内容には、誤りや不適切な表現が含まれる場合があります。特に生成AIを活用して作成または動作するアプリでは、生成された内容が正確でない場合があります。学習に用いる際は、教科書、授業資料、信頼できる情報源および教員の説明と照らし合わせてください。</p><p><strong>個人情報・保存先</strong><br>氏名、生年月日、学校名、住所、連絡先、写真、成績、健康・相談に関する情報など、個人を特定できる情報は、教員の指示及び学校・教育委員会等の規程に基づく場合を除き、外部サービスへ送信又は保存しないでください。外部サービスに情報を保存するアプリを利用する場合は、保存先、共有範囲、保存期間及び削除方法を確認してください。</p><p><strong>授業前・利用中の確認</strong><br>教員は学校・教育委員会等の規程を確認し、対象端末・ブラウザ・ネットワークで操作・表示・保存結果・リンク先を授業前に確認してください。入力してよい情報を具体例で指導し、他者の作品・画像・音声の利用条件を確認してください。不適切な表示・不具合・不安が生じたら操作を止め、教員または配布元の管理者に報告してください。教育上重要な判断は教員が根拠を確認して行ってください。</p><p><strong>作者・更新・連絡先</strong><br>作成者：タカクラケンタロウ（Takakura Kentaro）。教育利用の注意書き更新日：2026年12月20日。連絡・不具合報告先：配布元の管理者へ連絡してください。</p><p><strong>公開・利用の確認</strong><br>この追記は「ギジュツドットコムにおける教育用アプリの公開・授業利用ガイドライン」（2026年11月13日制定）に沿った説明です。運営者による公開審査や学校・設置者による利用承認、すべての端末での検証完了を示すものではありません。既存のライセンス条件は変更しません。</p></section><pre id="licenseText">Copyright (c) 2026 Takakura Kentaro
+<dialog id="licenseDialog" aria-labelledby="licenseTitle"><button id="closeLicense" style="float:right">閉じる</button><h2 id="licenseTitle">ライセンス・免責事項</h2><section id="education-guidelines" aria-label="教育利用・データの取扱い" style="text-align:left;white-space:normal;line-height:1.8;overflow-wrap:anywhere;font-size:13px;color:inherit"><h3>教育利用・データの取扱い</h3><p><strong>対象・教育目的</strong><br>対象の目安：中学校技術分野の学習者・指導する教員。目的・利用場面：標本化・量子化・符号化と印刷時の解像度を体験する。対象は利用を一律に制限するものではありません。</p><p><strong>データの取扱い区分</strong><br>B：利用者の端末内でのみ情報を扱うアプリ。描いた絵・撮影または選択した写真・ビット列を端末内で処理し、利用者がPNGやテキストとして保存できます。画像の自動外部送信・処理用データの永続保存はありません。</p><p><strong>通信・ログ</strong><br>このアプリの実行コードにはアクセス解析・広告・生成AI API連携を設けていません。Web版の取得時は配信元へ通常のアクセス情報が伝わります。配信元によるアクセスログの取得有無・保存先・保存期間・利用目的・削除方法は、このアプリのコードだけでは確認できません。公開・授業利用前に配布元の管理者が確認してください。外部リンクを開く場合はリンク先に通信します。OS・ブラウザの機能やクラウド同期による通信は、学校等の設定も確認してください。</p><p><strong>保存期間・削除方法</strong><br>処理中の情報はアプリを開いたページを閉じて破棄してください。保存したファイルは利用者が保存先から削除してください。共有端末や同期先のコピー、ごみ箱も確認してください。</p><p><strong>このアプリの注意</strong><br>絵や写真を再標本化・再量子化する学習用モデルです。カメラの映像を配信しません。理論データ量と保存ファイルサイズ、ppiとdpiを区別してください。コピーしたビット列の貼り付け先にも注意してください。</p><p><strong>教育利用の共通注意</strong><br>本アプリは、教育目的で作成・公開されています。アプリの表示内容には、誤りや不適切な表現が含まれる場合があります。特に生成AIを活用して作成または動作するアプリでは、生成された内容が正確でない場合があります。学習に用いる際は、教科書、授業資料、信頼できる情報源および教員の説明と照らし合わせてください。</p><p><strong>個人情報・保存先</strong><br>氏名、生年月日、学校名、住所、連絡先、写真、成績、健康・相談に関する情報など、個人を特定できる情報は、教員の指示及び学校・教育委員会等の規程に基づく場合を除き、外部サービスへ送信又は保存しないでください。外部サービスに情報を保存するアプリを利用する場合は、保存先、共有範囲、保存期間及び削除方法を確認してください。</p><p><strong>授業前・利用中の確認</strong><br>教員は学校・教育委員会等の規程を確認し、対象端末・ブラウザ・ネットワークで操作・表示・保存結果・リンク先を授業前に確認してください。入力してよい情報を具体例で指導し、他者の作品・画像・音声の利用条件を確認してください。不適切な表示・不具合・不安が生じたら操作を止め、教員または配布元の管理者に報告してください。教育上重要な判断は教員が根拠を確認して行ってください。</p><p><strong>作者・更新・連絡先</strong><br>作成者：タカクラケンタロウ（Takakura Kentaro）。教育利用の注意書き更新日：2026年12月20日。連絡・不具合報告先：配布元の管理者へ連絡してください。</p><p><strong>公開・利用の確認</strong><br>この追記は「ギジュツドットコムにおける教育用アプリの公開・授業利用ガイドライン」（2026年11月13日制定）に沿った説明です。運営者による公開審査や学校・設置者による利用承認、すべての端末での検証完了を示すものではありません。既存のライセンス条件は変更しません。</p></section><pre id="licenseText">Copyright (c) 2026 Takakura Kentaro
 All rights reserved except as expressly permitted below.
 
 本ソフトウェアの著作権は、著作者に帰属します。
@@ -196,7 +258,7 @@ All rights reserved except as expressly permitted below.
 出典URL: https://github.com/ken-tak-steam/img_digital_kun2
 画像のデジタル化君2.1
 
-2.1 カメラ版への改変内容：描画を撮影・写真選択に置き換え、切り出しと量子化前後の比較を追加しました。
+2.1 の変更内容：描画機能に加え、撮影・写真選択、切り出し、量子化前後の比較、入力方法の切り替えに対応しました。
 前作: https://github.com/ken-tak-steam/img_digital_kun</pre></dialog>
 </main>
 <script>
@@ -209,7 +271,7 @@ const overlay=$('overlay'),gridCtx=overlay.getContext('2d');
 const quantized=document.createElement('canvas'),quantCtx=quantized.getContext('2d');
 const printCanvas=$('printPreview'),printCtx=printCanvas.getContext('2d');
 
-let savedBits=3;
+let savedBits=8;
 let step='sampling',selected={x:0,y:0},frame=null,pending=false;
 const number=(n,d=2)=>n.toLocaleString('ja-JP',{maximumFractionDigits:d});
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
@@ -222,7 +284,7 @@ function parameters(){
 function quantize(v,levels){return Math.round(v*(levels-1)/255)}
 function binary(v,bits){return v.toString(2).padStart(bits,'0')}
 function sampleAndQuantize(p){
- const original=ctx.getImageData(0,0,512,512).data;
+ const original=(inputMode==='draw'?ink:ctx).getImageData(0,0,512,512).data;
  const sampled=new ImageData(p.n,p.n),processed=new ImageData(p.n,p.n);
  const channels=p.gray?1:3,codes=new Uint8Array(p.n*p.n*channels);
  for(let y=0;y<p.n;y++)for(let x=0;x<p.n;x++){
@@ -364,7 +426,7 @@ function copyPhoto(img,w,h){
  const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(img,0,0,c.width,c.height);return c;
 }
 async function readFile(file){
- if(!file)return;
+ if(!file||inputMode!=='photo')return;
  const id=++loadId;
  $('photoStatus').textContent='写真を読み込んでいます…';
  const url=URL.createObjectURL(file);
@@ -388,7 +450,7 @@ function adjustPhoto(){
 }
 $('zoom').oninput=adjustPhoto;
 area.addEventListener('pointerdown',e=>{
- if(area.classList.contains('fixed')||drag||e.button!==0)return;
+ if(inputMode!=='photo'||area.classList.contains('fixed')||drag||e.button!==0)return;
  const {s,w,h}=crop();const r=area.getBoundingClientRect();
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,cx:centerX,cy:centerY,dx:s/w/r.width,dy:s/h/r.height};
  area.setPointerCapture(e.pointerId);
@@ -399,6 +461,7 @@ area.addEventListener('pointermove',e=>{
 });
 for(const name of ['pointerup','pointercancel','lostpointercapture'])area.addEventListener(name,e=>{if(drag&&e.pointerId===drag.id)drag=null});
 source.onkeydown=e=>{
+ if(inputMode!=='photo')return;
  const vec={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!vec)return;
  e.preventDefault();const {s,w,h}=crop();centerX-=vec[0]*s/(20*w);centerY-=vec[1]*s/(20*h);adjustPhoto();
 };
@@ -438,13 +501,15 @@ $('shutter').onclick=()=>{
 };
 $('toggleLeft').onclick=()=>{compareRaw=!compareRaw;updateComparison()};
 function updateComparison(){
- const before=step!=='sampling'&&!compareRaw;
- $('toggleLeft').hidden=step==='sampling';
+ const drawing=inputMode==='draw';
+ sketch.hidden=!drawing;area.classList.toggle('sketching',drawing);
+ const before=!drawing&&step!=='sampling'&&!compareRaw;
+ $('toggleLeft').hidden=drawing||step==='sampling';
  $('toggleLeft').textContent=before?'写真を見る':'標本化後へ';
- source.hidden=before;$('sampleView').hidden=!before;area.classList.toggle('fixed',before);
- $('leftTitle').textContent=before?'標本化した画像':photoName;
- $('sourceCaption').textContent=before?frame.n+' × '+frame.n+' px ／ '+(frame.gray?'明るさ 256 段階':'RGB各 256 段階'):'正方形に切り出した画像（512 × 512 px）';
- $('photoInfo').textContent=before?'色の段階を変える前の画像です。':'ドラッグで位置を調整できます。';
+ source.hidden=drawing||before;$('sampleView').hidden=!before;area.classList.toggle('fixed',before);
+ $('leftTitle').textContent=drawing?'元の画像（原画）':before?'標本化した画像':photoName;
+ $('sourceCaption').textContent=drawing?'指やペンで自由に描いてみよう。':before?frame.n+' × '+frame.n+' px ／ '+(frame.gray?'明るさ 256 段階':'RGB各 256 段階'):'正方形に切り出した画像（512 × 512 px）';
+ $('photoInfo').textContent=drawing?'':before?'色の段階を変える前の画像です。':'ドラッグで位置を調整できます。';
  if(before){
    const v=$('sampleView');v.width=v.height=frame.n;
    let data=frame.sampled;
@@ -487,7 +552,7 @@ $('grid').onchange=()=>{updateComparison();drawOverlay()};
 
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);$('status').textContent=name+' の保存を開始しました。'}
 $('savePng').onclick=()=>{render();quantized.toBlob(blob=>{if(blob)download(blob,'img_digital_kun2_1.png')},'image/png')};
-$('saveCodes').onclick=()=>{render();const {n,bits,gray,bpp,codes}=frame,channels=gray?1:3;const header=`画像のデジタル化君2.1 カメラ版\n幅=${n} 高さ=${n} 成分=${gray?'明るさ':'RGB'} 成分あたり=${bits}bit 画素あたり=${bpp}bit\n左上から右へ、上の行から下の行へ。空白は成分の区切り、| は画素の区切り。\nこのテキストは学習用の文字表現です。\n\n`;
+$('saveCodes').onclick=()=>{render();const {n,bits,gray,bpp,codes}=frame,channels=gray?1:3;const header=`画像のデジタル化君2.1 ${inputMode==='draw'?'描画版':'カメラ版'}\n幅=${n} 高さ=${n} 成分=${gray?'明るさ':'RGB'} 成分あたり=${bits}bit 画素あたり=${bpp}bit\n左上から右へ、上の行から下の行へ。空白は成分の区切り、| は画素の区切り。\nこのテキストは学習用の文字表現です。\n\n`;
  const rows=[];for(let y=0;y<n;y++){const pixels=[];for(let x=0;x<n;x++){const start=(y*n+x)*channels;pixels.push(Array.from(codes.slice(start,start+channels),v=>binary(v,bits)).join(' '))}rows.push(pixels.join(' | '))}download(new Blob([header+rows.join('\n')],{type:'text/plain;charset=utf-8'}),'img_digital_kun2_1_bits.txt')};
 $('downloadApp').onclick=()=>download(new Blob([APP_HTML],{type:'text/html;charset=utf-8'}),'img_digital_kun2_1.html');
 $('licenseButton').onclick=()=>$('licenseDialog').showModal();$('closeLicense').onclick=()=>$('licenseDialog').close();
@@ -497,7 +562,59 @@ function chooseView(view){
 }
 const viewButtons=Array.from(document.querySelectorAll('[data-view]'));
 viewButtons.forEach((button,index)=>{button.onclick=()=>chooseView(button.dataset.view);button.onkeydown=e=>{let next;if(e.key==='ArrowRight')next=(index+1)%viewButtons.length;else if(e.key==='ArrowLeft')next=(index+viewButtons.length-1)%viewButtons.length;else if(e.key==='Home')next=0;else if(e.key==='End')next=viewButtons.length-1;else return;e.preventDefault();viewButtons[next].click();viewButtons[next].focus()}});
-usePhoto(example(),'見本の気球');
+const sketch=$('sketch'),ink=sketch.getContext('2d',{willReadFrequently:true});
+let activePointer=null,lastPoint=null,inputMode=null;
+const historyStack=[];
+function saveHistory(){if(historyStack.length>=20)historyStack.shift();historyStack.push(ink.getImageData(0,0,512,512));$('undo').disabled=false}
+function white(){ink.fillStyle='white';ink.fillRect(0,0,512,512)}
+function showColor(){const hex=$('color').value;document.querySelectorAll('[data-color]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.color===hex)));$('hex').textContent=hex.toUpperCase();['red','green','blue'].forEach((id,i)=>$(id).value=parseInt(hex.slice(1+i*2,3+i*2),16))}
+function point(e){const box=sketch.getBoundingClientRect();return [(e.clientX-box.left)*512/box.width,(e.clientY-box.top)*512/box.height]}
+sketch.addEventListener('pointerdown',e=>{if(inputMode!=="draw"||activePointer!==null||e.button!==0)return;saveHistory();activePointer=e.pointerId;sketch.setPointerCapture(e.pointerId);lastPoint=point(e);ink.fillStyle=ink.strokeStyle=$('color').value;ink.lineWidth=Number($('penWidth').value);ink.lineCap='round';ink.beginPath();ink.arc(...lastPoint,ink.lineWidth/2,0,Math.PI*2);ink.fill();requestRender()});
+sketch.addEventListener('pointermove',e=>{if(e.pointerId!==activePointer)return;const next=point(e);ink.beginPath();ink.moveTo(...lastPoint);ink.lineTo(...next);ink.stroke();lastPoint=next;requestRender()});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])sketch.addEventListener(event,e=>{if(activePointer===e.pointerId)activePointer=null});
+document.querySelectorAll('[data-color]').forEach(b=>b.onclick=()=>{$('color').value=b.dataset.color;showColor()});
+$('color').oninput=showColor;
+['red','green','blue'].forEach(id=>{$(id).oninput=()=>{if($(id).value==='')return;$(id).value=clamp(Math.round(Number($(id).value)),0,255);$('color').value='#'+['red','green','blue'].map(c=>Number($(c).value).toString(16).padStart(2,'0')).join('');$('hex').textContent=$('color').value.toUpperCase()};$(id).onchange=showColor});
+$('penWidth').oninput=()=>$('penValue').textContent=$('penWidth').value+' px';
+$('undo').onclick=()=>{if(historyStack.length)ink.putImageData(historyStack.pop(),0,0);$('undo').disabled=!historyStack.length;render()};
+$('clear').onclick=()=>{saveHistory();white();render()};
+
+// 入力ごとに絵・写真と学習条件を保持し、切り替え時に外部へ送らない。
+const settingsByMode={
+ draw:{bits:8,n:5,mode:'rgb',grid:true,step:'sampling',cm:2.54,raw:false},
+ photo:{bits:3,n:5,mode:'rgb',grid:true,step:'sampling',cm:2.54,raw:false}
+};
+function switchInput(next){
+ if(inputMode===next)return;
+ if(inputMode){
+   settingsByMode[inputMode]={bits:savedBits,n:$('pixels').value,mode:$('mode').value,grid:$('grid').checked,step,cm:$('printSize').value,raw:compareRaw};
+ }
+ if(inputMode==='photo'){
+   closeCamera();loadId++;$('photoStatus').textContent='';
+ }
+ activePointer=null;drag=null;inputMode=next;
+ const drawing=next==='draw',config=settingsByMode[next];
+ $('drawMode').setAttribute('aria-pressed',String(drawing));
+ $('photoMode').setAttribute('aria-pressed',String(!drawing));
+ $('penTools').hidden=!drawing;$('photoTools').hidden=drawing;
+ $('tab-drawing').textContent=drawing?'描画・デジタル化':'写真・デジタル化';
+ $('saveTarget').textContent=drawing?'描画版で描いた絵':'カメラ版で選んだ画像';
+ $('status').textContent='';$('fullCodes').value='';$('copyStatus').textContent='';
+ $('mode').value=config.mode;savedBits=config.bits;
+ $('bits').value=config.mode==='mono'?1:savedBits;$('pixels').value=config.n;
+ $('grid').checked=config.grid;$('printSize').value=config.cm;
+ selected={x:0,y:0};
+ if(!drawing&&!picture){usePhoto(example(),'見本の気球');return}
+ step=config.step;compareRaw=config.raw;chooseStep(step);
+}
+$('drawMode').onclick=()=>switchInput('draw');
+$('photoMode').onclick=()=>switchInput('photo');
+function modeFromLink(){
+ const hash=window.location.hash;
+ switchInput(hash==='#camera'?'photo':'draw');
+}
+window.addEventListener('hashchange',modeFromLink);
+showColor();white();modeFromLink();
 </script>
 </body>
 </html>

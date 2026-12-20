@@ -24,7 +24,23 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
     assert page.locator("#bitStat").is_hidden()
     assert page.locator("#dataStat").is_hidden()
     assert page.locator("#capture").get_attribute("capture") == "environment"
-    assert page.locator("#points, #color").count() == 0
+    assert page.locator("#points").count() == 0
+    assert page.locator("#drawMode").get_attribute("aria-pressed") == "true"
+    assert page.locator("#color").input_value() == "#000000"
+    assert page.locator("#sketch").is_visible()
+    assert page.locator("#camera").is_hidden()
+    blank = page.evaluate("sketch.toDataURL()")
+    page.locator("#sketch").click()
+    drawn = page.evaluate("sketch.toDataURL()")
+    assert drawn != blank
+    page.locator("#clear").click()
+    assert page.evaluate("sketch.toDataURL()") == blank
+    page.locator("#undo").click()
+    assert page.evaluate("sketch.toDataURL()") == drawn
+    set_value("#pixels", 4)
+    page.locator("#photoMode").click()
+    assert page.evaluate("frame.n") == 32
+    assert page.locator("#sketch").is_hidden()
     assert page.locator("#sample").is_visible()
     assert page.evaluate("!$('sampleOverlay').getContext('2d').getImageData(0,0,512,512).data.some(Boolean)")
     page.locator('[data-step="quantization"]').click()
@@ -141,6 +157,16 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
     page.mouse.up()
     page.wait_for_function("!pending")
     assert page.evaluate("Array.from(frame.codes.slice(0,4))") == [1, 1, 1, 1]
+    photo = page.evaluate("source.toDataURL()")
+    page.locator("#drawMode").click()
+    assert page.evaluate("frame.n") == 16
+    assert page.evaluate("sketch.toDataURL()") == drawn
+    page.locator("#undo").click()
+    assert page.evaluate("sketch.toDataURL()") == blank
+    page.locator("#photoMode").click()
+    assert page.evaluate("source.toDataURL()") == photo
+    assert page.evaluate("frame.n") == 4
+    assert page.locator("#zoom").input_value() == "2"
     page.locator("#tab-guide").click()
     with page.expect_download() as save:
         page.locator("#savePng").click()
@@ -160,8 +186,11 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
     offline = context.new_page()
     # Load the downloaded bytes directly; managed browsers can prohibit file:// URLs.
     offline.set_content(html_path.read_text(), wait_until="load")
-    assert offline.title() == "画像のデジタル化君2.1｜カメラ版"
+    assert offline.title() == "画像のデジタル化君2.1｜描画・カメラ"
     assert offline.locator("#pixelCount").inner_text() == "1,024"
+    assert offline.locator("#sketch").is_visible()
+    offline.locator("#photoMode").click()
+    assert offline.locator("#sample").is_visible()
     offline.locator('[data-step="encoding"]').click()
     assert offline.locator("#encodingPanel").is_visible()
     offline.locator("#result").click()
@@ -209,12 +238,21 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as temp:
     touch = browser.new_context(viewport={"width": 1024, "height": 768}, has_touch=True)
     tablet = touch.new_page()
     tablet.goto(base)
+    before = tablet.evaluate("sketch.toDataURL()")
+    tablet.locator("#sketch").tap()
+    assert tablet.evaluate("sketch.toDataURL()") != before
+    tablet.locator("#photoMode").tap()
     tablet.locator('[data-step="quantization"]').tap()
     assert tablet.locator("#sampleView").is_visible()
     tablet.locator("#toggleLeft").tap()
     assert tablet.locator("#original").is_visible()
     tablet.locator("#sample").tap()
     assert tablet.evaluate("step === 'sampling'")
+    page.goto(base.rstrip("/") + "/#camera")
+    assert page.locator("#photoMode").get_attribute("aria-pressed") == "true"
+    page.goto(base.rstrip("/") + "/v2/")
+    assert page.title() == "画像のデジタル化君２"
+    assert page.locator("#color").is_visible()
     assert not errors, errors
     print("PASS: sampling, quantization, binary encoding, resolution, photo input, simulated camera and crop, downloads, offline HTML, whole-image binary digits and clipboard, pixel popups, simple resolution, iPad landscape tabs and touch")
     browser.close()
